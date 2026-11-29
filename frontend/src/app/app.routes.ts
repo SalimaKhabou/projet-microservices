@@ -47,5 +47,20 @@ export const routes: Routes = [
     title: 'Modifier une université',
     loadComponent: () => import('./pages/universites/universite-form').then((m) => m.UniversiteForm),
   },
+  {
+    path: 'reservations',
+    title: 'Réservations',
+    loadComponent: () => import('./pages/reservations/reservation-list').then((m) => m.ReservationList),
+  },
+  {
+    path: 'blocs',
+    title: 'Blocs',
+    loadComponent: () => import('./pages/blocs/bloc-list').then((m) => m.BlocList),
+  },
+  {
+    path: 'chambres',
+    title: 'Chambres',
+    loadComponent: () => import('./pages/chambres/chambre-list').then((m) => m.ChambreList),
+  },
   { path: '**', redirectTo: 'foyers' },
 ];

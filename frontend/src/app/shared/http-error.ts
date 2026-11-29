@@ -6,7 +6,7 @@ export function messageErreur(err: unknown, contexte: string): string {
     return `${contexte} : erreur inattendue.`;
   }
   if (err.status === 0) {
-    return `${contexte} : serveur injoignable. Vérifiez que le backend tourne sur le port 8082.`;
+    return `${contexte} : serveur injoignable. Vérifiez les services sur les ports 8081 (étudiant) et 8083 (réservation).`;
   }
   if (err.status === 404) {
     return `${contexte} : ressource introuvable (404).`;
