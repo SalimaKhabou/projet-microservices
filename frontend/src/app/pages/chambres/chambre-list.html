@@ -1,0 +1,39 @@
+<div class="page-header">
+  <div><h1>Chambres</h1><p class="muted">Gestion des chambres et de leur type</p></div>
+</div>
+
+@if (erreur(); as e) { <div class="alert alert-error" role="alert">{{ e }} <button class="close" (click)="erreur.set(null)">×</button></div> }
+@if (succes(); as s) { <div class="alert alert-success" role="status">{{ s }} <button class="close" (click)="succes.set(null)">×</button></div> }
+
+<div class="card" style="margin-bottom:1rem">
+  <h2 style="margin-top:0;font-size:1.1rem">{{ idChambre ? 'Modifier la chambre' : 'Ajouter une chambre' }}</h2>
+  <form class="form" (ngSubmit)="enregistrer()">
+    <label for="numeroChambre">Numéro</label>
+    <input id="numeroChambre" type="number" min="1" [(ngModel)]="numeroChambre" name="numeroChambre" required>
+    <label for="typeChambre">Type</label>
+    <select id="typeChambre" [(ngModel)]="typeChambre" name="typeChambre">
+      @for (type of types; track type) { <option [value]="type">{{ type }}</option> }
+    </select>
+    <div class="form-actions">
+      @if (idChambre) { <button type="button" class="btn" (click)="reinitialiser()">Annuler</button> }
+      <button class="btn btn-primary" type="submit">{{ idChambre ? 'Modifier' : 'Ajouter' }}</button>
+    </div>
+  </form>
+</div>
+
+@if (chargement()) {
+  <p class="muted">Chargement…</p>
+} @else if (chambres().length === 0) {
+  <p class="muted">Aucune chambre pour le moment.</p>
+} @else {
+  <table class="table">
+    <thead><tr><th>ID</th><th>Numéro</th><th>Type</th><th class="actions">Actions</th></tr></thead>
+    <tbody>
+      @for (chambre of chambres(); track chambre.idChambre) {
+        <tr><td>{{ chambre.idChambre }}</td><td>{{ chambre.numeroChambre }}</td><td><span class="badge">{{ chambre.typeChambre }}</span></td>
+          <td class="actions"><button class="btn btn-small" (click)="modifier(chambre)">Modifier</button><button class="btn btn-small btn-danger" (click)="supprimer(chambre)">Supprimer</button></td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

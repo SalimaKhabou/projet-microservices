@@ -1,0 +1,39 @@
+<div class="page-header">
+  <div><h1>Réservations</h1><p class="muted">Créer ou annuler une réservation</p></div>
+</div>
+
+@if (erreur(); as e) { <div class="alert alert-error" role="alert">{{ e }} <button class="close" (click)="erreur.set(null)">×</button></div> }
+@if (succes(); as s) { <div class="alert alert-success" role="status">{{ s }} <button class="close" (click)="succes.set(null)">×</button></div> }
+
+<div class="card" style="margin-bottom:1rem">
+  <h2 style="margin-top:0;font-size:1.1rem">Nouvelle réservation</h2>
+  <form class="form" (ngSubmit)="ajouter()">
+    <label for="idBloc">ID du bloc</label>
+    <input id="idBloc" type="number" min="1" [(ngModel)]="idBloc" name="idBloc" required>
+    <label for="cinEtudiant">CIN étudiant</label>
+    <input id="cinEtudiant" type="number" min="1" [(ngModel)]="cinEtudiant" name="cinEtudiant" required>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">Réserver</button></div>
+  </form>
+</div>
+
+@if (chargement()) {
+  <p class="muted">Chargement…</p>
+} @else if (reservations().length === 0) {
+  <p class="muted">Aucune réservation pour le moment.</p>
+} @else {
+  <table class="table">
+    <thead><tr><th>ID</th><th>Année universitaire</th><th>CIN étudiants</th><th>Statut</th><th class="actions">Actions</th></tr></thead>
+    <tbody>
+      @for (reservation of reservations(); track reservation.idReservation) {
+        <tr><td>{{ reservation.idReservation }}</td><td>{{ formatDate(reservation.anneeUniversitaire) }}</td>
+          <td>{{ reservation.cinEtudiants?.join(', ') || '—' }}</td>
+          <td><span class="badge">{{ reservation.estValide ? 'Validée' : 'En attente' }}</span></td>
+          <td class="actions">
+            @for (cin of reservation.cinEtudiants; track cin) { <button class="btn btn-small" (click)="annuler(cin)">Annuler {{ cin }}</button> }
+            <button class="btn btn-small btn-danger" (click)="supprimer(reservation)">Supprimer</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
