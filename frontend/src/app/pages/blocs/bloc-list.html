@@ -1,0 +1,37 @@
+<div class="page-header">
+  <div><h1>Blocs</h1><p class="muted">Gestion des blocs du foyer</p></div>
+</div>
+
+@if (erreur(); as e) { <div class="alert alert-error" role="alert">{{ e }} <button class="close" (click)="erreur.set(null)">×</button></div> }
+@if (succes(); as s) { <div class="alert alert-success" role="status">{{ s }} <button class="close" (click)="succes.set(null)">×</button></div> }
+
+<div class="card" style="margin-bottom:1rem">
+  <h2 style="margin-top:0;font-size:1.1rem">{{ idBloc ? 'Modifier le bloc' : 'Ajouter un bloc' }}</h2>
+  <form class="form" (ngSubmit)="enregistrer()">
+    <label for="nomBloc">Nom</label>
+    <input id="nomBloc" [(ngModel)]="nomBloc" name="nomBloc" required>
+    <label for="capaciteBloc">Capacité</label>
+    <input id="capaciteBloc" type="number" min="1" [(ngModel)]="capaciteBloc" name="capaciteBloc" required>
+    <div class="form-actions">
+      @if (idBloc) { <button type="button" class="btn" (click)="reinitialiser()">Annuler</button> }
+      <button class="btn btn-primary" type="submit">{{ idBloc ? 'Modifier' : 'Ajouter' }}</button>
+    </div>
+  </form>
+</div>
+
+@if (chargement()) {
+  <p class="muted">Chargement…</p>
+} @else if (blocs().length === 0) {
+  <p class="muted">Aucun bloc pour le moment.</p>
+} @else {
+  <table class="table">
+    <thead><tr><th>ID</th><th>Nom</th><th>Capacité</th><th class="actions">Actions</th></tr></thead>
+    <tbody>
+      @for (bloc of blocs(); track bloc.idBloc) {
+        <tr><td>{{ bloc.idBloc }}</td><td>{{ bloc.nomBloc }}</td><td>{{ bloc.capaciteBloc }}</td>
+          <td class="actions"><button class="btn btn-small" (click)="modifier(bloc)">Modifier</button><button class="btn btn-small btn-danger" (click)="supprimer(bloc)">Supprimer</button></td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
